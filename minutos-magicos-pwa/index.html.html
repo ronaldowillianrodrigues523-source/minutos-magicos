@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINUTOS MÁGICOS™ — Tu Rutina de 10 Minutos</title>
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#C49E52">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Min. Mágicos">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="MINUTOS MÁGICOS™">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- META PIXEL — RAÍZ VIVA™ -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','939605195271694');
+fbq('track','PageView');
+fbq('track','Purchase',{content_name:'MINUTOS MAGICOS',currency:'USD',value:7.00});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=939605195271694&ev=Purchase&noscript=1"/></noscript>
+
+<style>
+:root{
+  --black:    #080808;
+  --card:     #111111;
+  --card2:    #161616;
+  --border:   rgba(255,255,255,0.07);
+  --border-g: rgba(196,158,82,0.3);
+  --gold:     #C49E52;
+  --gold-l:   #E2C47A;
+  --gold-dim: rgba(196,158,82,0.08);
+  --sage:     #6B9E7E;
+  --sage-dim: rgba(107,158,126,0.1);
+  --morning:  rgba(255,190,80,0.08);
+  --night:    rgba(107,126,180,0.08);
+  --w:        #FFFFFF;
+  --w75:      rgba(255,255,255,0.75);
+  --w50:      rgba(255,255,255,0.50);
+  --w30:      rgba(255,255,255,0.30);
+  --w12:      rgba(255,255,255,0.12);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--black);
+  color:var(--w);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* grain */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:0.025;
+}
+
+/* ── WRAPPER ── */
+.page{
+  max-width:480px;
+  margin:0 auto;
+  padding:40px 20px 60px;
+}
+
+/* ── HEADER ── */
+.header{text-align:center;margin-bottom:36px;}
+
+.ecosystem{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border-g);border-radius:100px;
+  padding:5px 16px;margin-bottom:20px;
+  font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);
+}
+.eco-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+.brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(38px,9vw,56px);font-weight:700;
+  line-height:1;letter-spacing:-1px;
+  margin-bottom:8px;
+}
+.brand em{font-style:italic;color:var(--gold-l);}
+
+.tagline{
+  font-size:14px;color:var(--w50);
+  font-weight:300;letter-spacing:0.3px;
+  margin-bottom:24px;
+}
+
+.header-divider{
+  display:flex;align-items:center;gap:14px;
+  font-size:11px;color:var(--w30);letter-spacing:1px;text-transform:uppercase;
+}
+.header-divider::before,.header-divider::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border-g),transparent);
+}
+
+/* ── INTRO CARD ── */
+.intro-card{
+  background:var(--gold-dim);
+  border:1px solid var(--border-g);
+  border-radius:16px;
+  padding:20px 22px;
+  margin-bottom:28px;
+  font-size:14px;color:var(--w75);line-height:1.65;
+  font-weight:300;
+}
+.intro-card strong{color:var(--gold-l);font-weight:600;}
+
+/* ── SECTION LABEL ── */
+.section-label{
+  display:flex;align-items:center;gap:12px;
+  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:14px;
+}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* ── ROUTINE CARD ── */
+.routine-card{
+  border-radius:20px;overflow:hidden;
+  margin-bottom:20px;
+  border:1px solid var(--border);
+}
+
+/* morning */
+.routine-card.morning{border-color:rgba(255,190,80,0.2);}
+.routine-card.night{border-color:rgba(107,126,180,0.2);}
+
+.routine-header{
+  padding:18px 22px 16px;
+  display:flex;align-items:center;gap:14px;
+}
+.morning .routine-header{background:linear-gradient(135deg,rgba(255,190,80,0.1),transparent);}
+.night .routine-header{background:linear-gradient(135deg,rgba(107,126,180,0.12),transparent);}
+
+.routine-icon{font-size:28px;flex-shrink:0;}
+
+.routine-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:700;color:var(--w);
+  line-height:1;margin-bottom:3px;
+}
+.morning .routine-title{color:#FFD882;}
+.night .routine-title{color:#A8B8F0;}
+
+.routine-sub{font-size:12px;color:var(--w30);font-weight:300;}
+
+/* steps */
+.steps{padding:0 22px 22px;}
+
+.step{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.step:last-child{border-bottom:none;padding-bottom:0;}
+
+.step-time{
+  width:42px;
+  font-size:11px;font-weight:700;
+  color:var(--w30);letter-spacing:0.5px;
+  flex-shrink:0;padding-top:2px;
+  text-align:right;
+}
+
+.step-connector{
+  display:flex;flex-direction:column;align-items:center;
+  flex-shrink:0;padding-top:4px;
+}
+.step-dot{
+  width:10px;height:10px;border-radius:50%;flex-shrink:0;
+}
+.morning .step-dot{background:rgba(255,190,80,0.7);}
+.night .step-dot{background:rgba(107,126,180,0.7);}
+
+.step-line{width:1px;flex:1;margin-top:4px;min-height:20px;}
+.morning .step-line{background:rgba(255,190,80,0.15);}
+.night .step-line{background:rgba(107,126,180,0.15);}
+.step:last-child .step-line{display:none;}
+
+.step-content{flex:1;}
+
+.step-name{
+  font-size:14px;font-weight:600;color:var(--w);
+  margin-bottom:3px;line-height:1.3;
+}
+
+.step-desc{
+  font-size:12px;color:var(--w50);
+  line-height:1.5;font-weight:300;
+}
+
+.step-tag{
+  display:inline-block;
+  font-size:10px;font-weight:700;letter-spacing:0.5px;
+  padding:2px 8px;border-radius:4px;margin-top:5px;
+}
+.tag-fase1{background:rgba(107,158,126,0.15);color:var(--sage);}
+.tag-fase2{background:rgba(196,158,82,0.15);color:var(--gold-l);}
+.tag-fase3{background:rgba(196,98,58,0.15);color:#F4A07A;}
+.tag-all{background:var(--w12);color:var(--w50);}
+
+/* ── SCIENCE STRIP ── */
+.science-strip{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:18px 20px;
+  margin-bottom:20px;
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.sci-item{text-align:center;}
+.sci-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:700;color:var(--gold-l);
+  line-height:1;margin-bottom:4px;
+}
+.sci-label{font-size:11px;color:var(--w30);line-height:1.4;}
+
+/* ── PHASE LEGEND ── */
+.phase-legend{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:14px;padding:18px 20px;margin-bottom:20px;
+}
+.legend-title{
+  font-size:11px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--w30);
+  margin-bottom:14px;
+}
+.legend-items{display:flex;flex-direction:column;gap:10px;}
+.legend-item{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--w75);}
+.legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+
+/* ── TIPS CARD ── */
+.tips-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:20px 22px;margin-bottom:28px;
+}
+.tips-title{
+  font-size:12px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--w30);margin-bottom:14px;
+}
+.tip{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px solid var(--border);
+  font-size:13px;color:var(--w75);line-height:1.5;
+}
+.tip:last-child{border-bottom:none;padding-bottom:0;}
+.tip-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+
+/* ── UPSELL STRIP ── */
+.upsell-strip{
+  background:linear-gradient(135deg,rgba(107,158,126,0.1),rgba(196,158,82,0.06));
+  border:1px solid var(--border-g);
+  border-radius:16px;padding:22px;
+  margin-bottom:28px;text-align:center;
+}
+.upsell-label{
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--sage);margin-bottom:10px;
+}
+.upsell-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-style:italic;color:var(--w75);
+  line-height:1.4;margin-bottom:14px;
+}
+.upsell-cta{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--sage),#3D7056);
+  color:#fff;text-decoration:none;
+  font-size:14px;font-weight:600;
+  padding:12px 28px;border-radius:10px;
+  transition:transform 0.2s,box-shadow 0.2s;
+  font-family:'Outfit',sans-serif;
+}
+.upsell-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(107,158,126,0.3);}
+
+/* ── FOOTER ── */
+.page-footer{
+  text-align:center;
+  font-size:11px;color:var(--w30);
+  line-height:1.9;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+}
+
+/* ── PRINT BUTTON ── */
+.print-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;background:transparent;
+  border:1px solid var(--border);border-radius:10px;
+  padding:12px;font-family:'Outfit',sans-serif;
+  font-size:13px;color:var(--w50);cursor:pointer;
+  transition:border-color 0.2s,color 0.2s;
+  margin-bottom:28px;
+}
+.print-btn:hover{border-color:var(--border-g);color:var(--gold-l);}
+
+/* PRINT STYLES */
+@media print{
+  body{background:#fff;color:#000;}
+  .print-btn,.upsell-strip{display:none;}
+  .routine-card{border:1px solid #ddd;}
+  .morning .routine-title{color:#B8860B;}
+  .night .routine-title{color:#4A5FA0;}
+}
+
+@media(max-width:400px){
+  .brand{font-size:36px;}
+  .science-strip{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="ecosystem">
+      <div class="eco-dot"></div>
+      Parte del ecosistema RAÍZ VIVA™
+    </div>
+
+    <div class="brand"><em>Minutos</em><br>Mágicos™</div>
+    <div class="tagline">Tu rutina de 10 minutos · Mañana + Noche</div>
+
+    <div class="header-divider">Protocolo de potenciación diaria</div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    Esta rutina fue diseñada para <strong>potenciar cada fase del Método 3R</strong>. Los 5 minutos de mañana preparan tu intestino para absorber mejor. Los 5 de noche activan la reparación mientras duermes. <strong>Úsala desde mañana.</strong>
+  </div>
+
+  <!-- ══ MAÑANA ══ -->
+  <div class="section-label" style="color:rgba(255,190,80,0.8);">
+    ☀️ Mañana — 5 minutos
+  </div>
+
+  <div class="routine-card morning">
+    <div class="routine-header">
+      <div class="routine-icon">☀️</div>
+      <div>
+        <div class="routine-title">Buenos días, intestino</div>
+        <div class="routine-sub">Al despertar · En ayunas · 5 minutos exactos</div>
+      </div>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-time">6:00</div>
+        <div class="step-connector">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-name">Agua tibia con limón</div>
+          <div class="step-desc">1 vaso (250ml) de agua tibia con el jugo de ½ limón. Activa la producción de bilis y estimula el peristaltismo intestinal.</div>
+          <div class="step-tag tag-all">Todas las fases</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-time">6:01</div>
+        <div class="step-connector">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-name">Respiración 4-7-8</div>
+          <div class="step-desc">Inhala 4 seg · Retén 7 seg · Exhala 8 seg. Repite 3 veces. Activa el nervio vago — el nervio directo entre cerebro e intestino.</div>
+          <div class="step-tag tag-all">Todas las fases</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-time">6:02</div>
+        <div class="step-connector">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-name">Masaje abdominal en O</div>
+          <div class="step-desc">Con la palma de la mano, masajea el abdomen en círculos en el sentido de las agujas del reloj durante 60 segundos. Estimula el movimiento intestinal.</div>
+          <div class="step-tag tag-fase1">Fase 1 · Remover</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-time">6:03</div>
+        <div class="step-connector">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-name">Infusión de jengibre + cúrcuma</div>
+          <div class="step-desc">½ cdta de jengibre rallado + pizca de cúrcuma en agua caliente. Los dos antiinflamatorios más potentes disponibles en cualquier mercado.</div>
+          <div class="step-tag tag-fase2">Fase 2 · Restaurar</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-time">6:05</div>
+        <div class="step-connector">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-name">Intención del día</div>
+          <div class="step-desc">Una frase en voz alta o escrita: <em>"Hoy mi cuerpo sana desde adentro."</em> La conexión mente-intestino es real — el eje intestino-cerebro responde a tus pensamientos.</div>
+          <div class="step-tag tag-fase3">Fase 3 · Regenerar</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ NOCHE ══ -->
+  <div class="section-label" style="color:rgba(107,126,180,0.9);">
+    🌙 Noche — 5 minutos
+  </div>
+
+  <div class="routine-card night">
+    <div class="routine-header">
+      <div class="routine-icon">🌙</div>
+      <div>
+        <div class="routine-title">Reparación nocturna</div>
+        <div class="routine-sub">30 min antes de dormir · 5 minutos exactos</div>
+      </div>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-time">21:00</div>
+        <div class="step-connector">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-name">Té de manzanilla con miel cruda</div>
+          <div class="step-desc">1 taza de infusión de manzanilla + ½ cdta de miel cruda (no procesada). Reduce la inflamación de la mucosa y prepara el intestino para la reparación nocturna.</div>
+          <div class="step-tag tag-all">Todas las fases</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-time">21:02</div>
+        <div class="step-connector">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-name">Postura digestiva (piernas en pared)</div>
+          <div class="step-desc">Recuéstate en el suelo y apoya las piernas contra la pared en ángulo de 90°. Mantén 90 segundos. Mejora el flujo linfático abdominal y reduce la inflamación pélvica.</div>
+          <div class="step-tag tag-fase1">Fase 1 · Remover</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-time">21:03</div>
+        <div class="step-connector">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-name">Registro de progreso (3 observaciones)</div>
+          <div class="step-desc">Escribe en tu Diario de Progreso 3 cosas que notaste hoy: ¿Menos hinchazón? ¿Más energía? ¿Mejor digestión? Registrar acelera los resultados — el cerebro busca lo que mides.</div>
+          <div class="step-tag tag-fase2">Fase 2 · Restaurar</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-time">21:04</div>
+        <div class="step-connector">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-name">Respiración coherente (5-5)</div>
+          <div class="step-desc">Inhala 5 seg · Exhala 5 seg. Repite durante 1 minuto. Lleva el sistema nervioso al estado parasimpático — el único estado en que el intestino se repara activamente.</div>
+          <div class="step-tag tag-all">Todas las fases</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-time">21:05</div>
+        <div class="step-connector">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-name">Oscuridad total + temperatura fresca</div>
+          <div class="step-desc">Apaga todas las pantallas y ajusta la temperatura a 18-20°C si es posible. El sueño profundo produce más del 70% de la hormona de reparación intestinal que necesitas.</div>
+          <div class="step-tag tag-fase3">Fase 3 · Regenerar</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCIENCE STRIP -->
+  <div class="science-strip">
+    <div class="sci-item">
+      <div class="sci-num">10'</div>
+      <div class="sci-label">diarios son suficientes para cambiar el estado inflamatorio basal</div>
+    </div>
+    <div class="sci-item">
+      <div class="sci-num">Día 3</div>
+      <div class="sci-label">cuando la mayoría nota los primeros cambios al combinar rutina + protocolo</div>
+    </div>
+    <div class="sci-item">
+      <div class="sci-num">72h</div>
+      <div class="sci-label">es lo que tarda el intestino en responder a nuevos hábitos consistentes</div>
+    </div>
+    <div class="sci-item">
+      <div class="sci-num">21×</div>
+      <div class="sci-label">días para que la rutina se vuelva automática e inconsciente</div>
+    </div>
+  </div>
+
+  <!-- PHASE LEGEND -->
+  <div class="phase-legend">
+    <div class="legend-title">Referencia de fases — Método 3R</div>
+    <div class="legend-items">
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--sage);"></div>
+        <div><strong style="color:var(--sage);">Días 1–7 · REMOVER</strong> — Enfócate en el masaje abdominal y la postura digestiva</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--gold-l);"></div>
+        <div><strong style="color:var(--gold-l);">Días 8–14 · RESTAURAR</strong> — Prioriza la infusión de jengibre y el registro de progreso</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#F4A07A;"></div>
+        <div><strong style="color:#F4A07A;">Días 15–21 · REGENERAR</strong> — Toda la rutina completa, sin saltarte ningún paso</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips-card">
+    <div class="tips-title">💡 Claves para que funcione</div>
+    <div class="tip"><div class="tip-icon">⏰</div><div>Hazla <strong>a la misma hora todos los días</strong>. La consistencia horaria sincroniza tu reloj circadiano intestinal — el intestino funciona mejor en rutinas predecibles.</div></div>
+    <div class="tip"><div class="tip-icon">📵</div><div><strong>Sin celular los primeros 10 minutos</strong> de la mañana. El cortisol matutino ya está elevado — las redes sociales lo disparan aún más, inhibiendo la motilidad intestinal.</div></div>
+    <div class="tip"><div class="tip-icon">🌡️</div><div>El agua de la mañana debe estar <strong>tibia, no fría</strong>. El agua fría contrae los vasos del sistema digestivo. La tibia los dilata y activa el peristaltismo en menos de 10 minutos.</div></div>
+    <div class="tip"><div class="tip-icon">✍️</div><div><strong>No saltes el registro nocturno</strong>. Las personas que registran su progreso tienen el doble de adherencia al protocolo — y el doble de resultados en el día 21.</div></div>
+  </div>
+
+  <!-- PRINT BUTTON -->
+  <button class="print-btn" onclick="window.print()">
+    🖨️ Imprimir o guardar como PDF
+  </button>
+
+  <!-- UPSELL -->
+  <div class="upsell-strip">
+    <div class="upsell-label">Siguiente paso en tu transformación</div>
+    <div class="upsell-text">"Tu intestino está sanando. Ahora tus hormonas necesitan seguir el mismo camino."</div>
+    <a href="https://pay.hotmart.com/R104904049D?checkoutMode=10"
+       class="upsell-cta"
+       onclick="fbq('track','InitiateCheckout',{content_name:'MAREA PROPIA',currency:'USD',value:37.00})">
+      Conocer MAREA PROPIA™ →
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="page-footer">
+    <p>© MINUTOS MÁGICOS™ · Parte del ecosistema RAÍZ VIVA™</p>
+    <p style="margin-top:6px;">Para uso personal. No sustituye consejo médico profesional.</p>
+  </div>
+
+</div>
+
+<!-- PWA INSTALL BANNER — Android/Chrome -->
+<div id="pwa-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:1000;padding:16px 20px;background:#0E0E0E;border-top:1px solid rgba(196,158,82,0.3);font-family:'Outfit',sans-serif;">
+  <div style="max-width:480px;margin:0 auto;display:flex;align-items:center;gap:14px;">
+    <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#C49E52,#8B6914);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:22px;">✦</div>
+    <div style="flex:1;">
+      <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:2px;">Instalar MINUTOS MÁGICOS™</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.45);">Fija la app en tu pantalla · Funciona sin internet</div>
+    </div>
+    <button id="pwa-install-btn" style="background:linear-gradient(135deg,#C49E52,#8B6914);color:#000;border:none;border-radius:8px;padding:9px 16px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;">Instalar</button>
+    <button onclick="document.getElementById('pwa-banner').style.display='none'" style="background:none;border:none;color:rgba(255,255,255,0.3);font-size:22px;cursor:pointer;padding:4px;line-height:1;flex-shrink:0;">×</button>
+  </div>
+</div>
+
+<!-- iOS INSTALL HINT — Safari -->
+<div id="ios-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:1000;padding:16px 20px;background:#0E0E0E;border-top:1px solid rgba(196,158,82,0.3);font-family:'Outfit',sans-serif;">
+  <div style="max-width:480px;margin:0 auto;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <div style="font-size:13px;font-weight:600;color:#fff;">✦ Instalar como app en tu iPhone</div>
+      <button onclick="document.getElementById('ios-banner').style.display='none'" style="background:none;border:none;color:rgba(255,255,255,0.3);font-size:22px;cursor:pointer;padding:0;line-height:1;">×</button>
+    </div>
+    <div style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.8;">
+      1. Toca <strong style="color:rgba(196,158,82,0.85);">Compartir</strong> en Safari (ícono de flecha hacia arriba)<br>
+      2. Selecciona <strong style="color:rgba(196,158,82,0.85);">"Añadir a pantalla de inicio"</strong><br>
+      3. El ícono aparece directo en tu pantalla 🌿
+    </div>
+  </div>
+</div>
+
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  });
+}
+
+let deferredPrompt;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent.toLowerCase());
+const isInStandalone = window.navigator.standalone === true;
+const isSafariBrowser = /safari/i.test(navigator.userAgent) && !/chrome/i.test(navigator.userAgent);
+
+if(isIOS && !isInStandalone && isSafariBrowser){
+  setTimeout(()=>{ document.getElementById('ios-banner').style.display='block'; }, 4000);
+}
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  setTimeout(()=>{ document.getElementById('pwa-banner').style.display='block'; }, 4000);
+});
+
+document.getElementById('pwa-install-btn').addEventListener('click', async () => {
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if(outcome === 'accepted') document.getElementById('pwa-banner').style.display='none';
+  deferredPrompt = null;
+});
+
+window.addEventListener('appinstalled', () => {
+  document.getElementById('pwa-banner').style.display='none';
+});
+</script>
+
+</body>
+</html>
